@@ -263,7 +263,8 @@ body.flat #gl,body.flat #labels{display:none}
 .gal button{border:0;padding:0;border-radius:14px;overflow:hidden;flex:var(--ar,1) 1 0;min-width:0;position:relative}
 .gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
 .gal button:hover img{transform:scale(1.05)}
-.wlink{display:inline-flex;gap:6px;align-items:center;font-weight:700;font-size:13px;text-decoration:none;background:var(--ink);color:#fff;border-radius:999px;padding:7px 14px;align-self:flex-start}
+.wlink{display:inline-flex;gap:6px;align-items:center;font-weight:700;font-size:13px;text-decoration:none;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:7px 14px;align-self:flex-start;cursor:pointer}
+.wk.dark .wlink{background:var(--lime);color:var(--ink)}
 .imgmiss{width:100%;height:100%;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:repeating-linear-gradient(45deg,rgba(28,35,66,.05) 0 10px,transparent 10px 20px),#F4EEE6;color:#636C8C;font-size:13px;font-weight:600;text-align:center;padding:10px}
 .imgmiss.up{border:2px dashed var(--accent);color:var(--accent);cursor:pointer;font:inherit;font-weight:700;border-radius:inherit}
 .imgmiss.up:hover{background:repeating-linear-gradient(45deg,rgba(226,67,79,.08) 0 10px,transparent 10px 20px),#FFF4F4}
@@ -311,6 +312,7 @@ body.flat #gl,body.flat #labels{display:none}
 .art .go{font-weight:700;font-size:13px}
 .reader{max-width:700px;margin:0 auto}
 .reader .back{border:0;background:none;font-weight:700;color:var(--accent);padding:0;margin-bottom:12px}
+.wdetail>.back{border:0;background:none;font-weight:700;color:var(--accent);padding:0;margin-bottom:12px}
 .reader h2{font-family:var(--f-cn-display);font-size:24px;margin:30px 0 10px}
 .reader p,.reader li{font-size:16px;line-height:1.95}
 
@@ -752,9 +754,44 @@ window.SITE = {
       "style": "bento",
       "title": "我做过的东西",
       "subtitle": "Selected works.",
-      "lede": "一个从 0 到 1 的深度案例，和几段被验证过的系统能力。",
+      "lede": "一个从 0 到 1 的系统案例入口，和一个自己做的效率工具。",
       "data": {
         "items": [
+          {
+            "kind": "image",
+            "shape": "feature",
+            "src": "media/safety-management-case.jpg",
+            "type": "深度案例 · 民航信息化",
+            "bg": "#14233B",
+            "dark": true,
+            "t": "安全管理系统",
+            "d": "为 21 家单位搭建统一安全管理平台，覆盖 SMS 四大支柱。完整案例见二级页面。",
+            "tags": [
+              "0 到 1",
+              "SMS 四大支柱",
+              "21 家单位"
+            ],
+            "detail": true
+          },
+          {
+            "kind": "image",
+            "shape": "feature",
+            "src": "media/interview-teleprompter.jpg",
+            "type": "本地工具 · 效率",
+            "bg": "#EEF8C9",
+            "t": "面试实时提词器 · Interview Teleprompter",
+            "d": "面试时听清问题，实时调出准备好的 STAR 要点。支持浏览器语音识别或本地 Whisper 转写、按问题原文与口语说法智能匹配题库、悬浮窗贴着摄像头显示，并给出建议时长与答题计时。音频默认留在本机，题库存浏览器本地。",
+            "tags": [
+              "实时转写",
+              "STAR 题库",
+              "本地优先",
+              "悬浮窗"
+            ],
+            "note": "34 张通用 STAR 骨架卡 · Ollama 离线兜底",
+            "url": "https://github.com/sherrycreamy/interview-teleprompter"
+          }
+        ],
+        "detailItems": [
           {
             "kind": "image",
             "shape": "feature",
@@ -1399,7 +1436,7 @@ const RENDER = {
       if (w.kind === "image") return `<div class="media${vert}">${w.src ? `<img loading="lazy" src="${esc(w.src)}" alt="${esc(w.t)}" data-full="${esc(w.src)}" style="cursor:zoom-in">` : CAN_UPLOAD ? upSlot(m.id, `items.${i}.src`) : cover(w.bg, w.icon || "camera", w.dark)}</div>`;
       return "";
     };
-    const txt = (w, i) => `<div class="wtx"><span class="wno">${pad2(i + 1)} · ${esc(w.type || "")}</span><h4>${esc(w.t)}</h4><p>${esc(w.d || "")}</p>${(w.tags || []).length ? `<div class="wtags">${w.tags.map(t => `<i>${esc(t)}</i>`).join("")}</div>` : ""}${w.note ? `<span class="wnote">${esc(w.note)}</span>` : ""}${w.url ? `<a class="wlink" href="${esc(w.url)}" target="_blank" rel="noopener">打开看看 ↗</a>` : ""}</div>`;
+    const txt = (w, i) => `<div class="wtx"><span class="wno">${pad2(i + 1)} · ${esc(w.type || "")}</span><h4>${esc(w.t)}</h4><p>${esc(w.d || "")}</p>${(w.tags || []).length ? `<div class="wtags">${w.tags.map(t => `<i>${esc(t)}</i>`).join("")}</div>` : ""}${w.note ? `<span class="wnote">${esc(w.note)}</span>` : ""}${w.detail ? `<button type="button" class="wlink" data-detail="${i}">打开看看 ↗</button>` : w.url ? `<a class="wlink" href="${esc(w.url)}" target="_blank" rel="noopener">打开看看 ↗</a>` : ""}</div>`;
     return head(m) + `<div class="hb" style="gap:18px">${(d.items || []).map((w, i) => {
       const cls = w.shape === "feature" ? " full feat" : (w.shape === "wide" || w.kind === "gallery") ? " full" : "";
       return `<article class="wk${cls}${w.dark ? " dark" : ""}" style="--wbg:${esc(w.bg || "#EDF1F8")};animation-delay:${i * .07}s">${w.shape === "feature" ? txt(w, i) + media(w, i) : media(w, i) + txt(w, i)}</article>`; }).join("")}</div>`;
@@ -1459,6 +1496,7 @@ const INIT = {
       box.prepend(v); box.classList.add("playing"); v.play().catch(() => {});
       v.addEventListener("ended", () => { openPanel(m.id, true); }); }));
     root.querySelectorAll("[data-full]").forEach(b => b.addEventListener("click", () => lightbox(b.dataset.full, b.dataset.cap || "")));
+    root.querySelectorAll("[data-detail]").forEach(b => b.addEventListener("click", () => openWorkDetail(m.id)));
   },
   products(m, root) { const items = (m.data || {}).items || []; if (!root.querySelector("#pjstack")) return; let cur = 0;
     const draw = () => { const p = items[cur] || {}; const card = (q, cls) => `<div class="pjc ${cls}" style="--pbg:${esc(q.bg || "#1C2342")};--pfg:${esc(q.fg || "#fff")};--dot:${q.url ? "#2BB673" : "#F5A623"}"><div class="top"><span>${esc(String(q.type || "").split("·")[0])}</span><em>${q.url ? "LIVE" : "WIP"}</em></div><div class="num"><b>${pad2(items.indexOf(q) + 1)}</b>${icon(q.ic)}</div><h5>${esc(q.t)}</h5><small>${q.url ? esc(q.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) : "正在打磨中"}</small></div>`;
@@ -1679,6 +1717,12 @@ function closePanel() { document.body.classList.remove("popen"); panel.classList
 function openArticle(i, fromId) { const am = firstOf("articles"); const a = am && ((am.data || {}).items || [])[i]; if (!a) { toast("这篇文章还没写进来"); return; }
   pbody.innerHTML = `<div class="reader"><button type="button" class="back">← 返回${esc((MOD(fromId) || am).label)}</button><div class="eyebrow">${[a.date, a.readTime].filter(Boolean).map(esc).join(" · ")}</div><h2 class="ptitle" style="font-size:32px">${esc(a.title)}</h2>${mdBlocks(a.content)}</div>`;
   pbody.querySelector(".back").onclick = () => openPanel(fromId); pbody.scrollTop = 0; }
+function openWorkDetail(fromId) { const m = MOD(fromId); if (!m) return;
+  const detail = ((m.data || {}).detailItems) || []; if (!detail.length) { toast("详细案例还没放进来"); return; }
+  const dm = Object.assign({}, m, { data: { items: detail } });
+  pbody.innerHTML = `<div class="wdetail"><button type="button" class="back">← 返回${esc(m.label)}</button>${RENDER.works(dm)}</div>`;
+  pbody.querySelector(".back").onclick = () => openPanel(fromId);
+  (INIT.works || (() => {}))(dm, pbody); pbody.scrollTop = 0; }
 function lightbox(src, cap) { const lb = $("#lightbox"); lb.querySelector("img").src = src; lb.querySelector("p").textContent = cap || ""; lb.classList.add("on"); }
 $("#lightbox").onclick = () => $("#lightbox").classList.remove("on");
 // 图片 / 封面还没放进文件夹时，显示占位而不是破图
